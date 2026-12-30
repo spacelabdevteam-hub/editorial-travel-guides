@@ -1,9 +1,6 @@
-name: Space Journey — Daily Autonomous Editorial Publisher
+name: Space Journey — Editorial Publisher (Manual Dispatch Only)
 
 on:
-  schedule:
-    # Off-peak valley minute: 06:23 Colombia (11:23 UTC) every day
-    - cron: "23 11 * * *"
   workflow_dispatch:
     inputs:
       status:
@@ -26,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Generate & publish daily Spanish editorial guide
+      - name: Generate Spanish editorial guide draft
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WP_APP_USER: ${{ secrets.WP_APP_USER }}
@@ -39,5 +36,5 @@ jobs:
           git config user.name "Space Journey Editorial Bot"
           git config user.email "editorial@spacejourney.app"
           git add data/editorial_backlog_es_2027.json
-          git diff --staged --quiet || git commit -m "chore(editorial): mark daily Spanish guide processed"
+          git diff --staged --quiet || git commit -m "chore(editorial): mark Spanish guide processed"
           git push
