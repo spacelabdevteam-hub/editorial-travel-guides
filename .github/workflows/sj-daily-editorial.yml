@@ -1,0 +1,43 @@
+name: Space Journey — Daily Autonomous Editorial Publisher
+
+on:
+  schedule:
+    # Off-peak valley minute: 06:23 Colombia (11:23 UTC) every day
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+    inputs:
+      status:
+        description: "WordPress post status (draft or publish)"
+        required: true
+        default: "draft"
+        type: choice
+        options:
+          - draft
+          - publish
+
+permissions:
+  contents: write
+
+jobs:
+  publish-daily-guide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate & publish daily Spanish editorial guide
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_APP_USER: ${{ secrets.WP_APP_USER }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
+        run: |
+          STATUS="${{ github.event.inputs.status || 'draft' }}"
+          python scripts/editorial_daily_bot.py --status "$STATUS"
+      - name: Commit updated backlog state
+        run: |
+          git config user.name "Space Journey Editorial Bot"
+          git config user.email "editorial@spacejourney.app"
+          git add data/editorial_backlog_es_2027.json
+          git diff --staged --quiet || git commit -m "chore(editorial): mark daily Spanish guide processed"
+          git push

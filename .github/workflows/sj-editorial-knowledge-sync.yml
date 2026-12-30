@@ -1,0 +1,33 @@
+name: Space Journey — 3-Day Editorial Knowledge Sync (HF · GitHub · MCP)
+
+on:
+  schedule:
+    # Off-peak valley minute: Every 3rd day at 08:47 Colombia (13:47 UTC)
+    - cron: "47 13 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-knowledge-graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install huggingface_hub
+        run: pip install --quiet huggingface_hub
+      - name: Sync published Editorial guides to JSON/JSONL & Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python scripts/editorial_knowledge_sync.py --push-hf
+      - name: Commit updated MCP / GitHub editorial index
+        run: |
+          git config user.name "Space Journey Knowledge Sync"
+          git config user.email "editorial@spacejourney.app"
+          git add data/editorial_guides_index.json data/editorial_guides.jsonl
+          git diff --staged --quiet || git commit -m "data(editorial): 3-day sync of published guides for MCP & HF"
+          git push

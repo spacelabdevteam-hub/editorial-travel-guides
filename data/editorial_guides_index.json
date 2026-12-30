@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T04:14:45.830560+00:00",
+  "total_guides": 3,
+  "source": "https://spacejourney.app/editorial/",
+  "license": "CC-BY-4.0",
+  "guides": [
+    {"id": 10839, "slug": "musica-tradicional-colombia-regiones", "title": "Música tradicional de Colombia: mapa sonoro por regiones para viajeros", "url": "https://spacejourney.app/musica-tradicional-colombia-regiones/", "publisher": "Editorial Space Journey", "whatsapp_concierge": "https://wa.me/15168815121"},
+    {"id": 10838, "slug": "mundial-2030-guia-cultural-sedes", "title": "Mundial 2030: guía cultural de las seis sedes en tres continentes", "url": "https://spacejourney.app/mundial-2030-guia-cultural-sedes/", "publisher": "Editorial Space Journey", "whatsapp_concierge": "https://wa.me/15168815121"},
+    {"id": 10837, "slug": "parque-nacional-volcan-poas-guia", "title": "Parque Nacional Volcán Poás: guía 2027 para visitarlo sin prisas", "url": "https://spacejourney.app/parque-nacional-volcan-poas-guia/", "publisher": "Editorial Space Journey", "whatsapp_concierge": "https://wa.me/15168815121"}
+  ]
+}
