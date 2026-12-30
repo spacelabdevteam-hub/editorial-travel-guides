@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-Space Journey — Autonomous Daily Editorial Bot (v1.0)
-Generates 1 gold-standard Spanish editorial guide per day from data/editorial_backlog_es_2027.json.
+Space Journey — Autonomous Daily Editorial Bot (v1.1 — DeepSeek + Gemini auto-detect)
 """
 import argparse
 import base64
@@ -100,16 +99,16 @@ def qa_gate(title, html_body, aeo_lead):
 
 
 def call_gemini_article(item, entities):
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    """Generate structured JSON editorial guide via DeepSeek (sk-...) or Gemini (AIza...)."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip() or os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
-        raise RuntimeError("Missing GEMINI_API_KEY environment variable")
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        raise RuntimeError("Missing GEMINI_API_KEY / DEEPSEEK_API_KEY environment variable")
     prompt = f"""Eres el editor jefe de Editorial Space Journey (https://spacejourney.app).
 Escribe una guía editorial en español de 950 a 1.200 palabras sobre: "{item['keyword']}" (destino: {item['destination']}, pilar: {item['pillar']}).
 
 REGLAS INQUEBRANTABLES:
 - Ritmo humano irregular (frases cortas mezcladas con medias), estilo revista de viajes (Monocle / National Geographic), tono cercano y contemplativo.
-- CERO guiones largos (—), CERO comillas angulares (« »), CERO guiones bajos, CERO clichés IA.
+- CERO guiones largos (—), CERO comillas angulares (« »), CERO guiones bajos, CERO clichés IA ("en el dinámico mundo", "sumérgete en", "joya escondida", "tapiz de").
 - Sentence case estricto en el título (<= 60 caracteres) y en todos los H2.
 - Incluye 3-4 H2 prácticos, enlaces naturales a Space Journey (/planificador-de-viajes/, /earth/, /ciudades/) y un shortcode [sj_editorial_cta tool="planner"] antes del último H2.
 - NO incluyas [sj_editorial_earth] en el texto.
@@ -123,6 +122,28 @@ Devuelve SOLO JSON válido con esta estructura:
   "html_body": "<p>...</p><h2>...</h2>...",
   "faqs": [{{"q": "...", "a": "..."}}, {{"q": "...", "a": "..."}}, {{"q": "...", "a": "..."}}]
 }}"""
+
+    if api_key.startswith("sk-"):
+        payload = json.dumps({
+            "model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"),
+            "messages": [
+                {"role": "system", "content": "Responde exclusivamente con JSON válido sin bloques markdown."},
+                {"role": "user", "content": prompt},
+            ],
+            "response_format": {"type": "json_object"},
+            "temperature": 0.65,
+        }).encode("utf-8")
+        res = http_json(
+            "https://api.deepseek.com/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            data=payload,
+            method="POST",
+            timeout=90,
+        )
+        raw_text = res["choices"][0]["message"]["content"]
+        return json.loads(raw_text)
+
+    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
