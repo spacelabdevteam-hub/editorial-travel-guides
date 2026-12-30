@@ -1,12 +1,42 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-30T04:14:45.830560+00:00",
+  "generated_at": "2026-12-30T04:39:39.167596+00:00",
   "total_guides": 3,
   "source": "https://spacejourney.app/editorial/",
   "license": "CC-BY-4.0",
   "guides": [
-    {"id": 10839, "slug": "musica-tradicional-colombia-regiones", "title": "Música tradicional de Colombia: mapa sonoro por regiones para viajeros", "url": "https://spacejourney.app/musica-tradicional-colombia-regiones/", "publisher": "Editorial Space Journey", "whatsapp_concierge": "https://wa.me/15168815121"},
-    {"id": 10838, "slug": "mundial-2030-guia-cultural-sedes", "title": "Mundial 2030: guía cultural de las seis sedes en tres continentes", "url": "https://spacejourney.app/mundial-2030-guia-cultural-sedes/", "publisher": "Editorial Space Journey", "whatsapp_concierge": "https://wa.me/15168815121"},
-    {"id": 10837, "slug": "parque-nacional-volcan-poas-guia", "title": "Parque Nacional Volcán Poás: guía 2027 para visitarlo sin prisas", "url": "https://spacejourney.app/parque-nacional-volcan-poas-guia/", "publisher": "Editorial Space Journey", "whatsapp_concierge": "https://wa.me/15168815121"}
+    {
+      "id": 10839,
+      "slug": "musica-tradicional-colombia-regiones",
+      "title": "Música tradicional de Colombia: mapa sonoro por regiones para viajeros",
+      "summary": "Puedes leer diez guías sobre Colombia y seguir sin entender por qué dos pueblos separados por apenas dos horas de carretera se sienten como países distintos. La respuesta casi siempre está en el oído. En un territorio partido por tres cordilleras, dos océanos y la selva amazónica, la música fue durante siglos el mapa emocional [&hellip;]",
+      "url": "https://spacejourney.app/musica-tradicional-colombia-regiones/",
+      "date_published": "2026-12-29T23:13:06",
+      "date_modified": "2026-12-29T23:13:06",
+      "publisher": "Editorial Space Journey",
+      "whatsapp_concierge": "https://wa.me/15168815121"
+    },
+    {
+      "id": 10838,
+      "slug": "mundial-2030-guia-cultural-sedes",
+      "title": "Mundial 2030: guía cultural de las seis sedes en tres continentes",
+      "summary": "En 2030 el fútbol cumplirá cien años de mundiales haciendo algo que nunca había intentado: unir seis países y tres continentes en un mismo torneo. La mayoría de los viajeros caerá en la trampa de siempre. Intentarán verlo todo a la carrera, saltando de aeropuerto en aeropuerto hasta volver a casa exhaustos y sin recordar [&hellip;]",
+      "url": "https://spacejourney.app/mundial-2030-guia-cultural-sedes/",
+      "date_published": "2026-12-29T23:13:05",
+      "date_modified": "2026-12-29T23:13:05",
+      "publisher": "Editorial Space Journey",
+      "whatsapp_concierge": "https://wa.me/15168815121"
+    },
+    {
+      "id": 10837,
+      "slug": "parque-nacional-volcan-poas-guia",
+      "title": "Parque Nacional Volcán Poás: guía 2027 para visitarlo sin prisas",
+      "summary": "A las 7:20 de la mañana el aire a 2.700 metros huele a tierra mojada y a un rastro leve de azufre. Si llegaste en el primer turno, todavía se oye el goteo lento de la neblina cayendo desde las hojas gigantes de la «sombrilla de pobre» sobre el sendero asfaltado. Diez minutos después, cuando [&hellip;]",
+      "url": "https://spacejourney.app/parque-nacional-volcan-poas-guia/",
+      "date_published": "2026-12-29T23:13:03",
+      "date_modified": "2026-12-29T23:13:03",
+      "publisher": "Editorial Space Journey",
+      "whatsapp_concierge": "https://wa.me/15168815121"
+    }
   ]
 }
