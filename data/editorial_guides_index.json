@@ -1,10 +1,26 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T20:41:50.437536+00:00",
-  "total_guides": 5,
+  "generated_at": "2027-01-01T21:00:15.612336+00:00",
+  "total_guides": 6,
   "source": "https://spacejourney.app/editorial/",
   "license": "CC-BY-4.0",
   "guides": [
+    {
+      "id": 10857,
+      "slug": "pueblos-magicos-cerca-de-cdmx",
+      "title": "Pueblos mágicos cerca de CDMX: seis rutas sin prisas",
+      "destination": "Ciudad de México",
+      "pillar": "Cultura y patrimonio vivo",
+      "iso_countries": "MX",
+      "wikidata_qid": "Q1020785",
+      "summary": "A menos de dos horas y media de Ciudad de México hay Pueblos Mágicos con patrimonio vivo, bosques de niebla y arquitectura colonial como Tepoztlán, Valle de Bravo, Malinalco, Tepotzotlán, Real del Monte y Huasca de Ocampo. Salir entre semana evita el tráfico del fin de semana.",
+      "url": "https://spacejourney.app/pueblos-magicos-cerca-de-cdmx/",
+      "cover_url": "https://spacejourney.app/wp-content/uploads/sj-editorial/cover-pueblos-cdmx-real.jpg",
+      "date_published": "2027-01-01T07:00:00",
+      "date_modified": "2027-01-01T07:00:00",
+      "publisher": "Editorial Space Journey",
+      "whatsapp_concierge": "https://wa.me/15168815121?text=Hola%20Juno%20AI%2C%20estoy%20explorando%20la%20gu%C3%ADa%20de%20Ciudad%20de%20M%C3%A9xico%20en%20Space%20Journey%20%28https%3A%2F%2Fspacejourney.app%2Fpueblos-magicos-cerca-de-cdmx%2F%29%20y%20quiero%20armar%20mi%20ruta."
+    },
     {
       "id": 10856,
       "slug": "maraton-de-nueva-york-guia-cultural",
